@@ -1,0 +1,19 @@
+package bankmanagment;
+
+import javax.swing.text.*;
+
+public class JTextFieldLimit extends PlainDocument {
+    
+	private int limit;
+
+    JTextFieldLimit(int limit) {
+        this.limit = limit;
+    }
+
+    public void insertString(int offset, String str, AttributeSet attr) throws BadLocationException {
+        if (str == null) return;
+        if ((getLength() + str.length()) <= limit) {
+            super.insertString(offset, str, attr);
+        }
+    }
+}
